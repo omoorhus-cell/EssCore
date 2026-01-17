@@ -1,0 +1,139 @@
+name: EssCore
+version: '1.0'
+main: org.tekkabyte.essCore.EssCore
+api-version: '1.21'
+author: TekkaByte
+load: STARTUP
+depend: [ProtocolLib]
+
+commands:
+  fly:
+    description: Toggle fly mode
+    usage: /fly [player]
+    aliases: [efly]
+  speed:
+    description: Set your speed
+    usage: /speed <1-10> [player]
+    aliases: [flyspeed,eflyspeed,fspeed,efspeed,espeed,walkspeed,ewalkspeed,wspeed,ewspeed]
+  gmc:
+    description: Change gamemode to creative
+    usage: /gmc [player]
+    aliases: []
+  setspawn:
+    description: Set the server spawn for this world
+    usage: /setspawn
+    permission: essentials.setspawn
+  gms:
+    description: Change gamemode to survival
+    usage: /gms [player]
+    aliases: []
+  gmsp:
+    description: Change gamemode to creative
+    usage: /gmc [player]
+    aliases: [ ]
+  gma:
+    description: Change gamemode to survival
+    usage: /gms [player]
+    aliases: [ ]
+  god:
+    description: Toggle god mode
+    usage: /god [player]
+    aliases: [egod,godmode,egodmode,tgm,etgm]
+  heal:
+    description: Heal yourself or a player
+    usage: /heal [player]
+    aliases: [eheal]
+  feed:
+    description: Feed yourself or a player
+    usage: /feed [player]
+    aliases: [eat,eeat,efeed]
+  essreload:
+    description: Reload Essentials config
+    usage: /essreload
+    permission: essentials.reload
+  tpa:
+    description: Request to teleport to a player
+    usage: /tpa <player>
+    aliases: [call,ecall,etpa,tpask,etpask]
+  pay:
+    usage: /pay <player> <amount>
+    description: Pay another player
+    permission: essentials.pay
+    aliases: [epay]
+  tpahere:
+    description: Request a player to teleport to you
+    usage: /tpahere <player>
+    aliases: [etpahere]
+  tpaccept:
+    description: Accept a teleport request
+    usage: /tpaccept [player]
+    aliases: [tpaccept,tpyes,etpyes]
+  tp:
+    description: Teleport to a player
+    usage: /tp <player> [player2]
+    aliases: []
+  tphere:
+    description: Teleport a player to you
+    usage: /tphere <player>
+    aliases: []
+  home:
+    description: Teleport to a home
+    usage: /home [home_name]
+    aliases: [ehome,homes,ehomes]
+  delhome:
+    description: delete a home
+    usage: /delhome [home_name]
+    aliases: [edelhome,remhome,eremhome,rmhome,ermhome]
+  sethome:
+    description: Set your current location as home
+    usage: /sethome [home_name]
+    aliases: [esethome,createhome,ecreatehome]
+  spawn:
+    description: Teleport to spawn
+    usage: /spawn [player]
+    aliases: []
+  vanish:
+    usage: /vanish [player]
+    description: Toggle vanish
+    aliases: [v,ev,evanish]
+  bal:
+    usage: /bal [player]
+    description: Show balance
+    aliases: [bal,ebal,ebalance,money,emoney]
+  economy:
+    usage: /economy <give|take|set> <player> <amount>
+    description: Economy admin commands
+    aliases: [eeco,eco,eeconomy]
+  rtp:
+    usage: /rtp [radius]
+    aliases: [randomtp, randomteleport]
+
+permissions:
+  essentials.reload:
+    description: Reload Essentials config
+    default: op
+  essentials.setspawn:
+    default: op
+  essentials.vanish:
+    default: op
+  essentials.vanish.others:
+    default: op
+  essentials.bal:
+    default: true
+  essentials.bal.others:
+    default: op
+  essentials.eco:
+    default: op
+  essentials.pay:
+    default: true
+  essentials.nick:
+    default: op
+  essentials.nick.others:
+    default: op
+  essentials.chatcolor:
+    default: op
+  essentials.vanish.see:
+    default: op
+  essentials.delhome:
+    description: Allows using /delhome
+    default: true

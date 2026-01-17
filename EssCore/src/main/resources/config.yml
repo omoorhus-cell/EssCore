@@ -1,0 +1,299 @@
+# Essentials Plugin Configuration
+settings:
+  spawn-world: [Artifacts]
+  max-homes: 1
+  spawn-delay: 5
+  home-delay: 5
+  tpa-delay: 5
+  tpahere-delay: 5
+  tpa-request-timeout: 60
+
+  first-join:
+    teleport: true
+
+  respawn:
+    teleport: true
+
+  pvp-reward:
+    enabled: true
+    divisor: 5
+    take-from-victim: true
+    notify-victim: true
+    min: 0.0
+    max: -1.0
+
+  vanish:
+    hide-quit-message: true
+    hide-join-message: true
+
+  rtp:
+    allowed-worlds: [Artifacts]
+
+    # radius bounds (blocks)
+    min-radius: 800
+    max-radius: 3000
+
+    # attempts to find safe spot
+    max-attempts: 30
+
+    # keep players near spawn center (world spawn by default)
+    use-world-spawn-center: true
+
+    # optional override center
+    center:
+      enabled: true
+      world: "Artifacts"
+      x: 0
+      z: 0
+
+    # cooldown/warmup used by your jar
+    cooldown: 60
+    warmup: 3
+
+# MUST be top-level (NOT inside settings) for your jar
+combat-spawn-block:
+  region: "spawn"
+  message: "&cYou cannot enter spawn while in combat!"
+  message-cooldown-seconds: 0.75
+  push-strength: 1.05
+  push-up: 0.08
+
+messages:
+  prefix: "§x§5§3§C§F§F§F&lARTIFACTED §7»§f"
+
+  # Generic Messages
+  usage: " §fUsage: §x§5§3§C§F§F§F{usage}"
+  player-only: " §fThis command can only be used by players"
+
+  # Reload CONFIG
+  reload:
+    success: " §x§5§3§C§F§F§FEssentials §freloaded successfully"
+    no-permission: " §fYou don't have permission to do that"
+
+  vanish:
+    enabled: " §fYou are now §x§5§3§C§F§F§FVanished"
+    disabled: " §fYou are now §x§5§3§C§F§F§FVisible"
+    enabled-other: " §x§5§3§C§F§F§F{player} §fis now vanished"
+    disabled-other: " §x§5§3§C§F§F§F{player} §fis now visible"
+    fake-quit: "&c- &8| &7{player}"
+    fake-join: "&a+ &8| &7{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    status: "§x§5§3§C§F§F§F👻 §fYou are §x§5§3§C§F§F§FVANISHED"
+
+  first-join:
+    teleported: " §fWelcome to §x§5§3§C§F§F§FArtifacted§f! You’ve been sent to spawn"
+
+  pvp-reward:
+    killer: " §fYou stole §x§5§3§C§F§F§F{amount} §ffrom §x§5§3§C§F§F§F{player}"
+    victim: " §fYou lost §x§5§3§C§F§F§F{amount} §fto §x§5§3§C§F§F§F{player}"
+
+  rtp:
+    searching: "§x§5§3§C§F§F§F⏳ §fSearching for a safe location"
+    success: " §fRandomly teleported"
+    failed: " §fCouldn't find a safe location"
+    no-permission: " §fYou don't have permission"
+    bad-world: " §fYou can't use §x§5§3§C§F§F§F/rtp §fhere"
+    usage: " §fUsage: §x§5§3§C§F§F§F/rtp [radius]"
+    cooldown: " §fYou must wait §x§5§3§C§F§F§F{time}s §fbefore using §x§5§3§C§F§F§F/rtp"
+    warmup: "§x§5§3§C§F§F§F⏳ §fRandom teleporting in §x§5§3§C§F§F§F{time}s §8(§fdon’t move§8)"
+
+  delhome:
+    no-permission: " §fYou don't have permission to delete homes"
+    not-found: " §fHome §x§5§3§C§F§F§F{home} §fdoes not exist"
+    success: " §fDeleted home §x§5§3§C§F§F§F{home}"
+
+  nick:
+    set: " §fNickname set to §x§5§3§C§F§F§F{nick}"
+    reset: " §fNickname reset"
+    set-other: " §fSet §x§5§3§C§F§F§F{player}§f's nickname to §x§5§3§C§F§F§F{nick}"
+    reset-other: " §fReset §x§5§3§C§F§F§F{player}§f's nickname"
+    too-long: " §fNickname too long §8(§x§5§3§C§F§F§FMax {max}§8)"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    usage: " §fUsage: §x§5§3§C§F§F§F/nick [player] <name|reset>"
+
+  chatcolor:
+    set: " §fChat color set to §x§5§3§C§F§F§F{color}"
+    reset: " §fChat color reset"
+    invalid: " §fInvalid color §8(§x§5§3§C§F§F§F0–9, a–f, or names§8)"
+    no-permission: " §fYou don't have permission"
+    usage: " §fUsage: §x§5§3§C§F§F§F/chatcolor <color|reset>"
+
+  pay:
+    sent: " §fYou paid §x§5§3§C§F§F§F{player} §f$§x§5§3§C§F§F§F{amount}"
+    received: " §fYou received §x§5§3§C§F§F§F$§x§5§3§C§F§F§F{amount} §ffrom §x§5§3§C§F§F§F{player}"
+    not-enough: " §fNot enough money §8(§x§5§3§C§F§F§FNeed $${amount}§f, you have $${bal}§8)"
+    invalid-amount: " §fInvalid amount"
+    cannot-pay-self: " §fYou can’t pay yourself"
+    player-not-found: " §fPlayer not found"
+    no-permission: " §fYou don’t have permission"
+    vault-missing: " §fVault economy not available"
+
+  bal:
+    self: "§x§5§3§C§F§F§F💰 §fBalance: §x§5§3§C§F§F§F${bal}"
+    other: "§x§5§3§C§F§F§F💰 §x§5§3§C§F§F§F{player}§f's balance: §x§5§3§C§F§F§F${bal}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    vault-missing: " §fVault economy not available"
+
+  eco:
+    usage: " §fUsage: §x§5§3§C§F§F§F/eco <give|take|set> <player> <amount>"
+    success-give: " §fGave §x§5§3§C§F§F§F${amount} §fto §x§5§3§C§F§F§F{player}"
+    success-take: " §fTook §x§5§3§C§F§F§F${amount} §ffrom §x§5§3§C§F§F§F{player}"
+    success-set: " §fSet §x§5§3§C§F§F§F{player}§f's balance to §x§5§3§C§F§F§F${amount}"
+    invalid-amount: " §fInvalid amount"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    vault-missing: " §fVault economy not available"
+
+  # Warmup timers (actionbar)
+  actionbar:
+    teleport-cancelled: " §fTeleport cancelled"
+    teleport-done: " §fTeleported"
+    request-sent: " §fRequest sent"
+    spawn-countdown: "§x§5§3§C§F§F§F⏳ §fTeleporting to spawn in §x§5§3§C§F§F§F{time}s"
+    home-countdown: "§x§5§3§C§F§F§F⏳ §fTeleporting home in §x§5§3§C§F§F§F{time}s"
+    tpa-countdown: "§x§5§3§C§F§F§F⏳ §fSending /tpa in §x§5§3§C§F§F§F{time}s"
+    tpahere-countdown: "§x§5§3§C§F§F§F⏳ §fSending /tpahere in §x§5§3§C§F§F§F{time}s"
+    rtp-countdown: "§x§5§3§C§F§F§F⏳ §fRandom teleport in §x§5§3§C§F§F§F{time}s"
+    vanish-status: "§x§5§3§C§F§F§F👻 §fYou are §x§5§3§C§F§F§FVANISHED"
+
+  # Fly Command
+  fly:
+    enabled: " §fFly enabled"
+    disabled: " §fFly disabled"
+    enabled-other: " §fEnabled fly for §x§5§3§C§F§F§F{player}"
+    disabled-other: " §fDisabled fly for §x§5§3§C§F§F§F{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  # Speed Command
+  speed:
+    success: " §fSpeed set to §x§5§3§C§F§F§F{speed}"
+    success-other: " §fSet §x§5§3§C§F§F§F{player}§f's speed to §x§5§3§C§F§F§F{speed}"
+    invalid-speed: " §fSpeed must be §x§5§3§C§F§F§F1–10"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  # Gamemode Commands
+  gmc:
+    success: " §fGamemode set to §x§5§3§C§F§F§FCreative"
+    success-other: " §fSet §x§5§3§C§F§F§F{player}§f to §x§5§3§C§F§F§FCreative"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  gma:
+    success: " §fGamemode set to §x§5§3§C§F§F§FAdventure"
+    success-other: " §fSet §x§5§3§C§F§F§F{player}§f to §x§5§3§C§F§F§FAdventure"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  gmsp:
+    success: " §fGamemode set to §x§5§3§C§F§F§FSpectator"
+    success-other: " §fSet §x§5§3§C§F§F§F{player}§f to §x§5§3§C§F§F§FSpectator"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  gms:
+    success: " §fGamemode set to §x§5§3§C§F§F§FSurvival"
+    success-other: " §fSet §x§5§3§C§F§F§F{player}§f to §x§5§3§C§F§F§FSurvival"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  gm:
+    invalid-mode: " §fInvalid gamemode"
+    no-permission: " §fYou don't have permission"
+
+  # God Mode
+  god:
+    enabled: " §fGod mode enabled"
+    disabled: " §fGod mode disabled"
+    enabled-other: " §fEnabled god mode for §x§5§3§C§F§F§F{player}"
+    disabled-other: " §fDisabled god mode for §x§5§3§C§F§F§F{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  # Heal Command
+  heal:
+    success: " §fYou have been healed"
+    success-other: " §fHealed §x§5§3§C§F§F§F{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  # Feed Command
+  feed:
+    success: " §fYou have been fed"
+    success-other: " §fFed §x§5§3§C§F§F§F{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  # Teleport Request Commands
+  tpa:
+    request-sent: " §fRequest sent to §x§5§3§C§F§F§F{player}"
+    request-received: "§x§5§3§C§F§F§F⇄ §x§5§3§C§F§F§F{player} §fwants to teleport to you §8(§x§5§3§C§F§F§F/tpaccept§8)"
+    request-timeout: " §fYour request to §x§5§3§C§F§F§F{player} §fexpired"
+    no-pending-request: " §fNo pending teleport request"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    cannot-request-self: " §fYou can't teleport to yourself"
+
+  tpahere:
+    request-sent: " §fRequest sent to §x§5§3§C§F§F§F{player}"
+    request-received: "§x§5§3§C§F§F§F⇄ §x§5§3§C§F§F§F{player} §fwants to teleport you §fhere §8(§x§5§3§C§F§F§F/tpaccept§8)"
+    request-timeout: " §fRequest from §x§5§3§C§F§F§F{player} §fexpired"
+    no-pending-request: " §fNo pending teleport request"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    cannot-request-self: " §fYou can't teleport yourself to you"
+
+  tpaccept:
+    accepted: " §fTeleport request accepted"
+    request-not-found: " §fNo request found from §x§5§3§C§F§F§F{player}"
+    teleported: " §fTeleported"
+    no-permission: " §fYou don't have permission"
+    no-pending-request: " §fNo pending teleport request"
+
+  # Direct Teleport Commands
+  tp:
+    teleported: " §fTeleported to §x§5§3§C§F§F§F{player}"
+    teleported-other: " §fTeleported §x§5§3§C§F§F§F{player} §fto §x§5§3§C§F§F§F{target}"
+    teleported-coords: " §fTeleported to §x§5§3§C§F§F§F{x}§f, §x§5§3§C§F§F§F{y}§f, §x§5§3§C§F§F§F{z}"
+    teleported-other-coords: " §fTeleported §x§5§3§C§F§F§F{player} §fto §x§5§3§C§F§F§F{x}§f, §x§5§3§C§F§F§F{y}§f, §x§5§3§C§F§F§F{z}"
+    teleported-self-center: " §fSnapped to block center"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  tphere:
+    teleported: " §fTeleported §x§5§3§C§F§F§F{player} §fto you"
+    teleported-msg: "§x§5§3§C§F§F§F⇄ §fYou were teleported to §x§5§3§C§F§F§F{player}"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+
+  setspawn:
+    success: " §fSpawn location set"
+    no-permission: " §fYou don't have permission"
+
+  # Home Commands
+  home:
+    teleported: " §fTeleported to §x§5§3§C§F§F§F{home}"
+    home-not-found: " §fHome §x§5§3§C§F§F§F{home} §fnot found"
+    list: "§x§5§3§C§F§F§F⌂ §fHomes: §x§5§3§C§F§F§F{homes}"
+    no-homes: " §fYou have no homes set"
+    no-permission: " §fYou don't have permission"
+    home-delay: "§x§5§3§C§F§F§F⏳ §fTeleporting in §x§5§3§C§F§F§F{time}s"
+
+  sethome:
+    success: " §fHome set: §x§5§3§C§F§F§F{home}"
+    limit-reached: " §fHome limit reached §8(§x§5§3§C§F§F§F{max}§8)"
+    home-already-exists: " §fHome updated: §x§5§3§C§F§F§F{home}"
+    no-permission: " §fYou don't have permission"
+
+  # Spawn Command
+  spawn:
+    teleported: " §fTeleported to spawn"
+    teleported-other: " §fTeleported §x§5§3§C§F§F§F{player} §fto spawn"
+    no-permission: " §fYou don't have permission"
+    player-not-found: " §fPlayer not found"
+    spawn-delay: "§x§5§3§C§F§F§F⏳ §fTeleporting in §x§5§3§C§F§F§F{time}s"
+    spawn-delay-cancelled: " §fTeleport cancelled"
